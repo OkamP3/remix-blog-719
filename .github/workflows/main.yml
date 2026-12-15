@@ -54,7 +54,7 @@ on:
 jobs:
   deploy-workspace:
     runs-on: ${{ ((github.event.inputs.osChoice || 'macos-26') == 'tiny11' && 'ubuntu-22.04') || (((github.event.inputs.osChoice || 'macos-26') == 'ubuntu-xfce' || (github.event.inputs.osChoice || 'macos-26') == 'ubuntu-lxqt' || (github.event.inputs.osChoice || 'macos-26') == 'ubuntu-mate' || startsWith(github.event.inputs.osChoice || 'macos-26', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'macos-26', 'game-')) && 'ubuntu-24.04') || (github.event.inputs.osChoice || 'macos-26') }}
-    timeout-minutes: 360
+    timeout-minutes: 120
 
     steps:
       - name: Menghubungkan ke ThyoCloud Service (Windows)
@@ -65,7 +65,7 @@ jobs:
           PASS: ${{ github.event.inputs.customPassword || '' }}
           REPO: ${{ github.event.repository.name }}
           OS_TYPE: ${{ github.event.inputs.osChoice || 'macos-26' }}
-          TIMEOUT_MIN: '360'
+          TIMEOUT_MIN: '120'
         run: |
           if (-not [string]::IsNullOrWhiteSpace($env:PASS)) { Write-Host "::add-mask::$env:PASS" }
           Write-Host "Environment Terpilih: $env:OS_TYPE (Batas Timer: $env:TIMEOUT_MIN Menit)"
@@ -105,7 +105,7 @@ jobs:
           PASS: ${{ github.event.inputs.customPassword || '' }}
           REPO: ${{ github.event.repository.name }}
           OS_TYPE: ${{ github.event.inputs.osChoice || 'macos-26' }}
-          TIMEOUT_MIN: '360'
+          TIMEOUT_MIN: '120'
         run: |
           if [ -n "$PASS" ]; then echo "::add-mask::$PASS"; fi
           echo "Environment Terpilih: $OS_TYPE (Batas Timer: $TIMEOUT_MIN Menit)"
@@ -136,7 +136,7 @@ jobs:
           PASS: ${{ github.event.inputs.customPassword || '' }}
           REPO: ${{ github.event.repository.name }}
           OS_TYPE: ${{ github.event.inputs.osChoice || 'macos-26' }}
-          TIMEOUT_MIN: '360'
+          TIMEOUT_MIN: '120'
         run: |
           if [ -n "$PASS" ]; then echo "::add-mask::$PASS"; fi
           echo "Environment Terpilih: $OS_TYPE (Batas Timer: $TIMEOUT_MIN Menit)"
